@@ -1,0 +1,25 @@
+bundle:
+  name: initplan
+
+include:
+  - resources.yml
+
+variables:
+  concurrency:
+    default: 9
+
+targets:
+  dev:
+    mode: development
+    resources:
+      jobs:
+        each:
+          max_concurrent_runs: 0
+
+  preset:
+    mode: development
+    presets:
+      jobs_max_concurrent_runs: 0
+
+  prod:
+    mode: production

@@ -1,0 +1,21 @@
+resources:
+  jobs:
+    each:
+      name: each
+      max_concurrent_runs: 7
+      queue:
+        enabled: false
+
+    derived:
+      name: derived
+      max_concurrent_runs: ${var.concurrency}
+
+    inherited:
+      name: inherited
+      schedule:
+        quartz_cron_expression: "0 0 0 * * ?"
+        timezone_id: UTC
+
+  pipelines:
+    pipe:
+      name: pipe

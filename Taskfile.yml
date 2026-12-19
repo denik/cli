@@ -878,8 +878,23 @@ tasks:
   # go.sum. The aggregator `generate` orchestrates all of them; individual tasks
   # can be invoked standalone.
 
+  generate-init:
+    desc: Compile the DAB initialization pilot and test the generated Go (requires GHC)
+    cmds:
+      - go run ./bundle/spec
+
+  check-init:
+    desc: Check generated DAB policy and compare it with the Haskell evaluator
+    cmds:
+      - go run ./bundle/spec -check
+
+  review-init:
+    desc: Compare local fixtures before and after a spec edit (use -- -demo to try 4 to 8)
+    cmds:
+      - go run ./bundle/spec -review {{.CLI_ARGS}}
+
   generate:
-    desc: Run all generators (cligen, refschema, schema, validation, direct, pydabs)
+    desc: Run all generators (cligen, refschema, schema, validation, direct, init, pydabs)
     cmds:
       # Runs first: regenerates CLI command stubs from the checked-in
       # .codegen/cli.json (no universe checkout needed). Refreshing cli.json
@@ -892,6 +907,7 @@ tasks:
       - task: generate-schema
       - task: generate-validation
       - task: generate-direct
+      - task: generate-init
       - task: pydabs-codegen
 
   # Generators of `generate` that reproduce byte-for-byte on a clean checkout. The
@@ -905,6 +921,7 @@ tasks:
   generate-check:
     desc: Run the reproducible generators (CI drift subset of `generate`)
     cmds:
+      - task: check-init
       - task: generate-cligen
       - task: generate-refschema
       - task: generate-bitmap-schema
